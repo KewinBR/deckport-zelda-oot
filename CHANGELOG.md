@@ -1,5 +1,14 @@
 # Mudanças
 
+## Próximas
+
+- Menu do port dentro das opções do próprio jogo (decisão do Kewin em 2026-12-02, a mesma do inFAMOUS: nada com cara
+  de mod ou de emulador). Cada opção do port vai para a tela de opções do jogo que trata do mesmo assunto, com a fonte,
+  as cores, os sons e a navegação de controle do menu original. O que não couber em nenhuma tela fica numa entrada
+  "Avançadas" dentro das opções do jogo. Sai o menu sobreposto e nenhuma entrada se chama "Deckport": o nome só aparece
+  nos créditos. O atalho View + Menu, que hoje abre o menu do port, fica livre. Antes de fazer, a proposta de onde cada
+  opção encaixa (principalmente conquistas, Sobre e os atalhos de desenvolvimento) passa pela sessão Ports Steam Deck.
+
 ## v0.2.0 (versão de teste)
 
 - Base nova: Longshot v3.2.0, a versão estável mais recente (a v0.1.3 usava o rc.7). São 383 mudanças do Longshot,
