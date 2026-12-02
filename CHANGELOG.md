@@ -1,5 +1,37 @@
 # Mudanças
 
+## v0.2.0 (versão de teste)
+
+- Base nova: Longshot v3.2.0, a versão estável mais recente (a v0.1.3 usava o rc.7). São 383 mudanças do Longshot,
+  entre elas:
+  - **Grama e vegetação no Steam Deck:** o caminho que desenha a grama nas GPUs da AMD com o driver do Linux (RADV)
+    voltou a funcionar (#1946).
+  - **Sensores de movimento do Deck:** o Longshot não liga e desliga mais o giroscópio a cada poucos segundos com o Deck
+    parado (#1796), e os controles do Deck não disparam também os atalhos do mouse (#1721).
+  - **Desempenho:** a thread de desenho foi reescrita, mais contas do jogo rodam em SSE, o mercado da cidade do castelo
+    não recarrega mais o mapa vizinho a cada virada do Link, e as texturas grandes são decodificadas na GPU 5,3 vezes
+    mais rápido nas GPUs integradas.
+  - **Menos engasgos:** acabaram as travadas de um segundo ao trocar de área e as paradas de 250 ms na entrada do
+    campo de Hyrule.
+  - **Com 16 GB de RAM** (o Deck), mudar uma opção de imagem ou de som podia fazer o jogo carregar todos os programas
+    antes do título dali em diante e usar mais memória do que o aparelho tem. Corrigido.
+  - **Outras correções:** o relógio da primeira noite do Link adulto anda de novo fora do campo, os saves são gravados
+    inteiros, e fechar o jogo espera o save que ele está gravando.
+- O que o patch do port trazia e agora vem do próprio Longshot: a prévia 3D dos itens no menu de pausa sem pontos
+  pretos (a correção do #584 entrou como #910), o fundo de profundidade zerado limpo na GPU e o A/B dentro da rodada. O
+  patch do port ficou menor.
+- Página de controles do menu do Longshot: o desenho do Steam Deck com as linhas é agora o do próprio Longshot, feito à
+  mão (#2254), no lugar das linhas que o port gerava.
+- O botão Steam continua sendo da Steam: o menu do Longshot não abre mais pelo botão Home do controle (o padrão novo
+  dele), só pelo atalho do port.
+- Logo original do jogo em todo lugar, sem a faixa "STEAMDECK VERSION": atalho da Steam (logo e capa), instalador, tela
+  de abertura e a aba Sobre do menu do port, que agora mostra o logo. A aba Sobre também passou a citar o Longshot
+  como base, no lugar do Hookshot.
+- O atalho da Steam se chama só "The Legend of Zelda: Ocarina of Time", sem "(Deckport)". Um atalho antigo é achado
+  pelo nome antigo e mantém o appid, com o tempo de jogo.
+- Quem tem a v0.1.3 recebe esta versão sozinho: o jogo é montado de novo com a base nova, com o jogo fechado e o Deck na
+  tomada.
+
 ## v0.1.3 (versão de teste)
 
 O mesmo build com que o autor zerou o jogo no Deck LCD.

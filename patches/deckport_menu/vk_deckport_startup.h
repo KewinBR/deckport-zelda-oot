@@ -1,8 +1,8 @@
 // (Deckport) A tela de abertura do port, animada, no lugar da tela do Hookshot enquanto os shaders são preparados.
-// Pedido do Kewin: fundo preto, o logo do jogo aparece, um flare passa revelando "STEAMDECK VERSION" e só então
-// entra a barra dos shaders. Depois disso, brilhos discretos no logo e um reflexo correndo na barra.
-// O logo é o assets/hookshot.png da árvore (trocado pelo patch_tela_abertura.py pelo logo do port, 640x478, com
-// "STEAMDECK VERSION" na faixa de baixo: kSv*). Incluído em vk_menu.cpp, dentro do namespace anônimo, antes do
+// Pedido do Kewin: fundo preto, o logo do jogo aparece, um flare passa sobre "OCARINA OF TIME" e só então entra a
+// barra dos shaders. Depois disso, brilhos discretos no logo e um reflexo correndo na barra.
+// O logo é o assets/longshot.png da árvore, que o instalador troca pelo logo do jogo (arte/logo-abertura.png do port,
+// 640x478). Desde a v0.2.0 do port, sem a faixa "STEAMDECK VERSION" (regra 18: o logo original do jogo). Incluído em vk_menu.cpp, dentro do namespace anônimo, antes do
 // draw_startup. RX_VK_DECKPORT_STARTUP=0 volta à tela do Hookshot. RX_VK_DP_STARTUP_T=<segundos> congela a animação
 // num instante (para capturas de teste).
 #pragma once
@@ -18,11 +18,11 @@ bool startup_on() {
     return v != 0;
 }
 
-// (onde "STEAMDECK VERSION" fica no logo, em fração da largura e da altura da imagem)
-constexpr float kSvX0 = 210.0f / 640, kSvY0 = 407.0f / 478, kSvY1 = 441.0f / 478;
+// (a linha "OCARINA OF TIME" no logo, em fração da largura e da altura da imagem: o caminho do flare)
+constexpr float kSvX0 = 258.0f / 640, kSvY0 = 352.0f / 478, kSvY1 = 390.0f / 478;
 // (a linha do tempo, em segundos desde o primeiro quadro)
 constexpr float kLogo0 = 0.35f, kLogo1 = 1.75f;   // (o logo aparece)
-constexpr float kFl0 = 2.05f, kFl1 = 3.15f;       // (o flare atravessa e revela a faixa)
+constexpr float kFl0 = 2.05f, kFl1 = 3.15f;       // (o flare atravessa a linha de baixo)
 constexpr float kFlOut = 0.7f;                    // (o flare some)
 constexpr float kBar0 = 3.3f, kBarIn = 0.6f;      // (a barra entra)
 constexpr float kStartupMin = 4.2f;               // (a tela dura pelo menos isso: vk_main.cpp)
@@ -47,21 +47,9 @@ void st_flare(ui::Ctx& c, ImVec2 p, float r, float a) {
     d->AddCircleFilled(p, r * 0.16f, st_col(a), 24);
 }
 
-/// O logo em pedaços: tudo menos a faixa "STEAMDECK VERSION", e a faixa só até onde o flare já passou (reveal, 0 a 1)
-void st_logo(ui::Ctx& c, ImTextureData* logo, float x0, float top, float lw, float lh, float a, float reveal) {
-    const ImU32 col = st_col(a);
-    auto piece = [&](float ua, float va, float ub, float vb) {
-        c.d->AddImage(logo->GetTexRef(), ImVec2(x0 + lw * ua, top + lh * va), ImVec2(x0 + lw * ub, top + lh * vb), ImVec2(ua, va),
-                      ImVec2(ub, vb), col);
-    };
-    piece(0, 0, 1, kSvY0);
-    piece(0, kSvY0, kSvX0, kSvY1);
-    piece(0, kSvY1, 1, 1);
-    if (reveal > 0) {
-        c.d->PushClipRect(ImVec2(x0, top), ImVec2(x0 + lw * (kSvX0 + (1 - kSvX0) * reveal), top + lh), true);
-        piece(kSvX0, kSvY0, 1, kSvY1);
-        c.d->PopClipRect();
-    }
+/// O logo inteiro (reveal ficou da faixa que o flare revelava até a v0.1.3: não esconde mais nada)
+void st_logo(ui::Ctx& c, ImTextureData* logo, float x0, float top, float lw, float lh, float a, float) {
+    c.d->AddImage(logo->GetTexRef(), ImVec2(x0, top), ImVec2(x0 + lw, top + lh), ImVec2(0, 0), ImVec2(1, 1), st_col(a));
 }
 
 /// Os textos da tela (vk_progress.h startup_view, em inglês) em português, como o menu do port
@@ -131,7 +119,7 @@ void paint_startup(ui::Ctx& c, const StartupView& view, float fade) {
     float y = top + lh + 14 * s;
     const float bar_in = st_clamp((t - kBar0) / kBarIn);
     if (bar_in > 0) {
-        const std::string credit = "Deckport, feito a partir do Hookshot " + v.version;
+        const std::string credit = "Deckport, feito a partir do Longshot " + v.version;
         ui::text_centre(c, c.f.body, 14.5f * k, ImVec2(cx, y), ui::kDim, credit.c_str());
         if (!v.title.empty()) {
             y += 34 * k;
@@ -175,7 +163,7 @@ void paint_startup(ui::Ctx& c, const StartupView& view, float fade) {
     }
 
     if (logo) {
-        // o flare que revela a faixa: anda junto da borda revelada, e no fim abre e some
+        // o flare: corre sobre a linha de baixo do logo, e no fim abre e some
         if (t > kFl0 && t < kFl1 + kFlOut) {
             const float out = t < kFl1 ? 0 : (t - kFl1) / kFlOut;
             const float a = t < kFl1 ? st_clamp((t - kFl0) / 0.18f) : 1 - out;

@@ -1,4 +1,4 @@
-<p align="center"><img src="arte/logo-vertical.png" width="420" alt="The Legend of Zelda: Ocarina of Time, Deckport (STEAMDECK VERSION)"></p>
+<p align="center"><img src="arte/logo-vertical.png" width="420" alt="The Legend of Zelda: Ocarina of Time"></p>
 
 <p align="center"><b>Português</b> • <a href="README.md">English</a></p>
 
@@ -62,7 +62,7 @@ nada do jogo é baixado.
    curl -L https://github.com/KewinBR/deckport-zelda-oot/releases/latest/download/instalar.sh | bash
    ```
 3. O instalador acha o `.nup` no Deck e no cartão SD, pergunta onde instalar e faz o resto: baixa o Longshot oficial
-   (a v3.0.0-rc.7, com a soma SHA-256 conferida), aplica nele as alterações do port, monta o jogo (o renderizador do
+   (a v3.2.0, com a soma SHA-256 conferida), aplica nele as alterações do port, monta o jogo (o renderizador do
    port é compilado junto), gera as texturas e a vegetação do Deck e cria o atalho na Steam.
 4. Volte ao Modo de Jogo e abra pela biblioteca.
 
@@ -101,12 +101,13 @@ O Longshot (e antes dele o Hookshot) faz o trabalho pesado: recompilar o jogo, t
 Vulkan. Os ícones de botão do Deck também são dele. O Deckport altera o renderizador para o Deck e acrescenta o
 lançador, os mods gerados a partir da sua cópia do jogo, o menu, o instalador e a atualização automática.
 
-As alterações estão em [patches/](patches/). `deckport-longshot-v3.0.0-rc.7.patch` é a diferença inteira sobre
-as fontes da v3.0.0-rc.7 do Longshot: duas correções do Longshot que saíram depois do rc.7 (#1662 e #1663) e as
-alterações do Deck. O instalador aplica esse patch nas fontes do builder antes de montar e põe em `work/` o perfil do
+As alterações estão em [patches/](patches/). `deckport-longshot-v3.2.0.patch` é a diferença inteira sobre
+as fontes da v3.2.0 do Longshot: as alterações do Deck. O instalador aplica esse patch nas fontes do builder antes de montar e põe em `work/` o perfil do
 Deck, que está em [perfil/](perfil/): a lista das 800 funções do jogo que mais pesam (compiladas em -O2), a ordem delas
 no executável e o perfil de jogo (PGO) tirado de rodadas no Deck. São listas de endereços e contagens, sem código do
-jogo. O `patch_800p.py` (saída de 1424x800 no perfil portátil) não é mais aplicado desde a v0.1.3, mas continua lá.
+jogo. Ele também troca a imagem da tela de abertura do Longshot (`assets/longshot.png`) pelo logo do jogo
+(`arte/logo-abertura.png`). O `patch_800p.py` (saída de 1424x800 no perfil portátil) não é mais aplicado desde a v0.1.3,
+mas continua lá.
 
 ## Créditos e licença
 

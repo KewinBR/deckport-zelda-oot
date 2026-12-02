@@ -9,6 +9,7 @@
 # Com o arquivo de pausa (TLG_STEAM_PAUSE_FILE do port, iss-13): em vez de SIGSTOP, cria o arquivo enquanto o menu
 # da Steam cobre o jogo e apaga ao voltar; o próprio port congela as threads do jogo, escurece a tela com fade e,
 # na volta, espera um instante e tira o escurecimento antes de soltar o jogo (o mesmo efeito do menu do View).
+# Campo de texto do port (teclado da Steam por cima): /tmp/deckport-teclado-<appid> existindo, não congela.
 # Roda como usuário, sem senha (o processo do jogo é do mesmo usuário). Sai sozinho quando o jogo fecha.
 import os
 import select
@@ -48,6 +49,13 @@ def foco():
         return int(r.stdout.rsplit('=', 1)[1])
     except (IndexError, ValueError):
         return None
+
+
+def teclado_do_jogo():
+    """O jogo pediu o teclado da Steam (campo de texto do menu do port): ele cobre o jogo e tira o foco, mas o jogo
+    tem que continuar rodando pra receber as letras. O port cria /tmp/deckport-teclado-<appid> enquanto o campo está
+    aberto (Wonder, 2026-11-22)."""
+    return os.path.exists(f'/tmp/deckport-teclado-{appid}')
 
 
 def soltar(lista):
@@ -113,7 +121,9 @@ while True:
         foco_desde = foco_desde or time.time()
     else:
         foco_desde = None
-    if atual == STEAM and armado and vivos and not congelado:
+    if atual == STEAM and armado and vivos and not congelado and teclado_do_jogo():
+        log('teclado da Steam aberto pelo jogo: não congela')
+    elif atual == STEAM and armado and vivos and not congelado:
         congelado = vivos
         if arquivo:
             open(arquivo, 'w').close()

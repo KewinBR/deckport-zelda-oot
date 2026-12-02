@@ -1,4 +1,4 @@
-"""Atalho do jogo na biblioteca da Steam (jogo fora da Steam), com as artes do Deckport (logo com o selo STEAMDECK VERSION).
+"""Atalho do jogo na biblioteca da Steam (jogo fora da Steam), com o nome e o logo do jogo e a capa do port.
 
 A Steam reescreve o shortcuts.vdf enquanto esta aberta: fecha a Steam (steam -shutdown), grava o atalho e as artes
 (config/grid) e faz copia de seguranca do arquivo antes. No Modo de Jogo a sessao reabre a Steam sozinha; no Modo
@@ -15,7 +15,10 @@ import subprocess
 import time
 from pathlib import Path
 
-NOME = "The Legend of Zelda: Ocarina of Time (Deckport)"
+NOME = "The Legend of Zelda: Ocarina of Time"
+# (até a v0.1.3 o atalho levava "(Deckport)" no nome; a regra 18 dos ports pede o título original. O atalho antigo é
+# achado pelo nome antigo e fica com o mesmo appid, então o tempo de jogo e as artes seguem nele)
+NOMES = (NOME, "The Legend of Zelda: Ocarina of Time (Deckport)")
 STEAM = Path.home() / ".local" / "share" / "Steam"
 ARTES = Path(__file__).resolve().parent / "assets" / "steam"
 
@@ -86,7 +89,7 @@ def gravar_atalho(config: Path, exe: Path, pasta: Path):
         "OpenVR": 0, "Devkit": 0, "DevkitGameID": "", "DevkitOverrideAppID": 0, "LastPlayTime": 0,
         "FlatpakAppID": "", "tags": {},
     }
-    chave = next((k for k, v in atalhos.items() if v.get("AppName") == NOME), None)
+    chave = next((k for k, v in atalhos.items() if v.get("AppName") in NOMES), None)
     if chave is None:
         chave = str(max((int(k) for k in atalhos), default=-1) + 1)
     else:
@@ -131,7 +134,7 @@ def remover_atalho() -> int:
             continue
         raiz, _ = ler_vdf(vdf.read_bytes())
         atalhos = raiz.get("shortcuts", {})
-        chaves = [k for k, v in atalhos.items() if v.get("AppName") == NOME]
+        chaves = [k for k, v in atalhos.items() if v.get("AppName") in NOMES]
         if not chaves:
             continue
         for k in chaves:

@@ -87,62 +87,6 @@ def sombras(img, escurece=0.0):
     return img.convert("RGB")
 
 
-def texto_ouro(d, xy, s, f, anchor="la", cor=OURO, traco=0):
-    if traco:
-        d.text(xy, s, font=f, fill=cor, anchor=anchor, stroke_width=traco, stroke_fill=(10, 8, 4))
-    else:
-        d.text(xy, s, font=f, fill=cor, anchor=anchor)
-
-
-def logo_vertical(largura=640, sombra=True):
-    """THE LEGEND OF / ZELDA / OCARINA OF TIME / filete / STEAMDECK VERSION, centrado, em texto."""
-    alt = int(largura * 0.72)
-    img = Image.new("RGBA", (largura, alt), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    k = largura / 640
-    cx = largura // 2
-    texto_ouro(d, (cx, int(36 * k)), "THE LEGEND OF", fonte("CinzelDecorative-Regular.ttf", int(30 * k)), "mt", OURO_CLARO)
-    texto_ouro(d, (cx, int(74 * k)), "ZELDA", fonte("CinzelDecorative-Bold.ttf", int(168 * k)), "mt", OURO, int(2 * k))
-    texto_ouro(d, (cx, int(268 * k)), "OCARINA OF TIME", fonte("CinzelDecorative-Bold.ttf", int(50 * k)), "mt", OURO_CLARO)
-    y = int(346 * k)
-    d.line((cx - int(250 * k), y, cx + int(250 * k), y), fill=(*OURO_ESCURO, 255), width=max(1, int(2 * k)))
-    r = int(6 * k)
-    d.polygon([(cx, y - r), (cx + r, y), (cx, y + r), (cx - r, y)], fill=OURO)
-    texto_ouro(d, (cx, int(366 * k)), "STEAMDECK VERSION", fonte("Barlow-Bold.ttf", int(34 * k)), "mt", (240, 236, 224))
-    if sombra:
-        s = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        s.paste((0, 0, 0, 160), mask=img.split()[3])
-        s = s.filter(ImageFilter.GaussianBlur(6 * k))
-        img = Image.alpha_composite(s, img)
-    return img
-
-
-def logo_horizontal(largura=360):
-    k = largura / 360
-    img = Image.new("RGBA", (int(largura * 1.12), int(76 * k)), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    texto_ouro(d, (0, 0), "ZELDA", fonte("CinzelDecorative-Bold.ttf", int(46 * k)), "la", OURO)
-    texto_ouro(d, (int(178 * k), int(4 * k)), "OCARINA OF TIME", fonte("CinzelDecorative-Regular.ttf", int(19 * k)), "la", OURO_CLARO)
-    texto_ouro(d, (int(178 * k), int(30 * k)), "STEAMDECK VERSION", fonte("Barlow-Bold.ttf", int(17 * k)), "la", (236, 232, 220))
-    return img
-
-
-def logo_abertura():
-    """O logo da tela de abertura do jogo, 640x478. O renderizador revela a faixa de baixo com um flare: ela tem de
-    ficar em x >= 210 e y de 407 a 441 (kSv* em vk_deckport_startup.h)."""
-    img = Image.new("RGBA", (640, 478), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    texto_ouro(d, (320, 60), "THE LEGEND OF", fonte("CinzelDecorative-Regular.ttf", 34), "mt", OURO_CLARO)
-    texto_ouro(d, (320, 104), "ZELDA", fonte("CinzelDecorative-Bold.ttf", 176), "mt", OURO, 2)
-    texto_ouro(d, (320, 306), "OCARINA OF TIME", fonte("CinzelDecorative-Bold.ttf", 54), "mt", OURO_CLARO)
-    d.line((70, 386, 570, 386), fill=(*OURO_ESCURO, 255), width=2)
-    f = fonte("Barlow-Bold.ttf", 31)
-    largura = d.textlength("STEAMDECK VERSION", font=f)
-    texto_ouro(d, (636 - largura, 424), "STEAMDECK VERSION", f, "lm", (240, 236, 224))
-    assert 636 - largura >= 212, "a faixa STEAMDECK VERSION saiu da área revelada"
-    return img
-
-
 def card(w, h, sel):
     img = Image.new("RGBA", (w, h), (10, 16, 14, 215 if sel else 170))
     d = ImageDraw.Draw(img)
@@ -164,8 +108,8 @@ def com_logo(base, lg, largura, x, y):
 
 
 def logo_do_port():
-    """O logo do port (arte/logo.png, 640x478), feito pelo Kewin com IA e liberado por ele para a versão pública
-    (2026-11-12). A faixa "STEAMDECK VERSION" fica em x >= 210 e y de 407 a 441: é o que a tela de abertura revela."""
+    """O logo do jogo (arte/logo.png, 640x478), redesenhado pelo Kewin com IA e liberado por ele para a versão pública
+    (2026-11-12). Desde a v0.2.0 sem a faixa "STEAMDECK VERSION" (regra 18 dos ports: o logo original do jogo)."""
     return Image.open(ARTE / "logo.png").convert("RGBA")
 
 

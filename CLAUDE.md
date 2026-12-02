@@ -22,8 +22,8 @@ de mexer aqui.
 - `ferramentas/sincronizar.sh` copia do `steam-deck` o lançador, os ajudantes, as ferramentas dos mods e os patches.
   Não editar essas cópias aqui: editar lá e sincronizar.
 - `ferramentas/gerar_assets.py` monta as artes (fundos, artes da Steam, logo da abertura) a partir de `arte/logo.png`
-  e de fundos desenhados por ele. O logo tem geometria fixa: a faixa "STEAMDECK VERSION" fica em x >= 210 e y de 407 a
-  441, que é o que o renderizador revela com o flare.
+  e de fundos desenhados por ele. Desde a v0.2.0 o logo e a capa vão sem a faixa "STEAMDECK VERSION" (regra 18 dos ports:
+  logo original do jogo); a faixa foi apagada das artes do Kewin, o resto delas ficou igual.
 - O renderizador é o mesmo do Deck do Kewin (`~/zelda-oot/longshot_vk-ls-1.so` na VPS, sha 0a70e306), compilado por
   `build-vk-ls.sh` da árvore `~/zelda-oot/ls-220`. A tela de abertura dele fica desligada pelo lançador
   (`RX_VK_STARTUP_SCREEN=0`), porque travava no Modo de Jogo.

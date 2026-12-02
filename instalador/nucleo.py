@@ -41,11 +41,11 @@ APPDIR = Path.home() / ".local" / "share" / APP
 # port (patches/BASE_PATCH: as alterações do Deck) é aplicado nessas fontes, e a montagem já sai com o renderizador do
 # port e os shaders preparados com ele. (O Hookshot saiu do GitHub em 2026-11-13.)
 BASE_NOME = "Longshot"
-BASE_VERSAO = "v3.0.0-rc.7"
+BASE_VERSAO = "v3.2.0"
 BASE_ARQUIVO = f"Longshot-{BASE_VERSAO}-x86_64.AppImage"
 BASE_URL = f"https://git.magicbean.dev/MagicBeanDev/Longshot/releases/download/{BASE_VERSAO}/{BASE_ARQUIVO}"
-BASE_SHA256 = "e7402000f30f6f28fcd6fc5b9f6d32d0fbf50780678dd9500abaab66860e5315"
-BASE_BYTES = 99858936
+BASE_SHA256 = "70b8269b03c8bfd48385f7cb18bc0a493985219e6645d1eef104ae93cd1f2506"
+BASE_BYTES = 102377976
 BASE_PATCH = f"deckport-longshot-{BASE_VERSAO}.patch"
 # (a pasta do jogo montada pelo port guarda a identidade da base com que foi montada: a versão do Longshot e a soma do
 # patch. Mudou qualquer um dos dois, ela é montada de novo)
@@ -80,6 +80,8 @@ def identidade_base(pacote: Path | None = None) -> str:
         for nome in PERFIL:
             if (p / "perfil" / nome).is_file():
                 h.update((p / "perfil" / nome).read_bytes())
+        if (p / "arte" / "logo-abertura.png").is_file():   # (o logo entra no renderizador: mudou, monta de novo)
+            h.update((p / "arte" / "logo-abertura.png").read_bytes())
         sha = h.hexdigest()[:12]
     except OSError:
         sha = "?"
@@ -423,6 +425,10 @@ class Instalacao(threading.Thread):
             # de programas muda com o renderizador e com o modo dos task shaders: com o do Longshot a primeira abertura
             # preparava tudo de novo, 820 de 38809 programas em 6,5 min)
             aplicar_patch(PACOTE / "patches" / BASE_PATCH, fontes)
+            # o logo do jogo na tela de abertura e no Sobre do menu do port: o renderizador leva assets/longshot.png
+            # (nx2/logo_rgba.py), que sai trocado pelo logo do port, sem a faixa "STEAMDECK VERSION" desde a v0.2.0
+            if (PACOTE / "arte" / "logo-abertura.png").is_file():
+                shutil.copyfile(PACOTE / "arte" / "logo-abertura.png", fontes / "assets" / "longshot.png")
             (fontes / "work").mkdir(exist_ok=True)
             for nome in PERFIL:
                 if (PACOTE / "perfil" / nome).is_file():

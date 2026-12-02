@@ -1,4 +1,4 @@
-<p align="center"><img src="arte/logo-vertical.png" width="420" alt="The Legend of Zelda: Ocarina of Time, Deckport (STEAMDECK VERSION)"></p>
+<p align="center"><img src="arte/logo-vertical.png" width="420" alt="The Legend of Zelda: Ocarina of Time"></p>
 
 <p align="center"><a href="README.pt-BR.md">Português</a> • <b>English</b></p>
 
@@ -63,7 +63,7 @@ is downloaded.
    curl -L https://github.com/KewinBR/deckport-zelda-oot/releases/latest/download/instalar.sh | bash
    ```
 3. The installer finds the `.nup` on the Deck and the SD card, asks where to install and does the rest: it downloads
-   the official Longshot (v3.0.0-rc.7, with its SHA-256 checked), applies the port's changes to it, builds the game
+   the official Longshot (v3.2.0, with its SHA-256 checked), applies the port's changes to it, builds the game
    (the port's renderer is compiled along with it), generates the Deck's textures and vegetation, and creates the
    Steam shortcut.
 4. Go back to Game Mode and launch it from your library.
@@ -103,12 +103,14 @@ Longshot (and Hookshot before it) does the heavy lifting: recompiling the game, 
 with Vulkan. The Deck button icons are also its work. Deckport changes the renderer for the Deck and adds the launcher,
 the mods generated from your copy of the game, the menu, the installer and automatic updates.
 
-The changes are in [patches/](patches/). `deckport-longshot-v3.0.0-rc.7.patch` is the whole difference on top
-of Longshot v3.0.0-rc.7's sources: two Longshot fixes merged after rc.7 (#1662 and #1663) and the Deck changes. The
+The changes are in [patches/](patches/). `deckport-longshot-v3.2.0.patch` is the whole difference on top
+of Longshot v3.2.0's sources: the Deck changes. The
 installer applies this patch to the builder's sources before building and puts the Deck profile, in
 [perfil/](perfil/), into `work/`: the list of the game's 800 heaviest functions (compiled at -O2), their order in the
 executable, and the play profile (PGO) recorded on the Deck. They are lists of addresses and counts, with no game code.
-`patch_800p.py` (1424x800 output in the handheld profile) is no longer applied since v0.1.3, but it is still there.
+It also swaps Longshot's start-up screen picture (`assets/longshot.png`) for the game's logo
+(`arte/logo-abertura.png`). `patch_800p.py` (1424x800 output in the handheld profile) is no longer applied since
+v0.1.3, but it is still there.
 
 ## Credits and license
 

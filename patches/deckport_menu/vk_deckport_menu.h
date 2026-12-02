@@ -530,10 +530,21 @@ void paint_map(int x, int y, int w) {
 
 void paint_about(int x, int y, int w) {
     const int col = w / 2 - S(12);
-    text(x, y + S(10), "Deckport", 40, true, rgb(58, 39, 9));
-    text(x, y + S(58), "STEAMDECK VERSION", 14, true, C_INK2);
-    wrap(x, y + S(96), col, "The Legend of Zelda: Ocarina of Time, versão de Switch 2, rodando nativo no Steam Deck.", 17, false, rgb(58, 39, 9));
-    wrap(x, y + S(170), col, "Motor Deckport 2.1.0, feito a partir do Hookshot.", 17, false, rgb(58, 39, 9));
+    // (o logo do jogo, o mesmo da tela de abertura: assets/longshot.png, que o instalador troca pelo do port; sem ele, o nome)
+    float aspect = 1;
+    ImTextureData* logo = ui::logo(&aspect);
+    int ty = y + S(10);
+    if (logo && DL) {
+        const float lh = (float)S(150), lw = std::min(lh * aspect, (float)col);
+        DL->AddImage(logo->GetTexRef(), ImVec2((float)x, (float)ty), ImVec2(x + lw, ty + lw / aspect));
+        ty += (int)(lw / aspect) + S(14);
+    } else {
+        text(x, ty, "The Legend of Zelda", 34, true, rgb(58, 39, 9));
+        text(x, ty + S(44), "OCARINA OF TIME", 14, true, C_INK2);
+        ty += S(82);
+    }
+    ty += wrap(x, ty, col, "The Legend of Zelda: Ocarina of Time, versão de Switch 2, rodando nativo no Steam Deck.", 17, false, rgb(58, 39, 9)) + S(10);
+    wrap(x, ty, col, "Port Deckport, feito a partir do Longshot.", 17, false, rgb(58, 39, 9));
     const int rx = x + w / 2 + S(12);
     int ry = y + S(10);
     auto block = [&](const char* h, const char* body) {
@@ -542,7 +553,7 @@ void paint_about(int x, int y, int w) {
         ry += wrap(rx, ry, col, body, 17, false, rgb(58, 39, 9)) + S(14);
     };
     block("PORT PARA STEAM DECK", "Kewin Lima");
-    block("MOTOR BASE", "Hookshot (NotRexed e colaboradores), licença GPL-3.0. O código do motor e das nossas mudanças acompanha o port.");
+    block("MOTOR BASE", "Longshot (MagicBeanDev), a continuação do Hookshot (NotRexed e colaboradores), licença GPL-3.0. O código do motor e das nossas mudanças acompanha o port.");
     block("JOGO", "Nintendo. Você precisa da sua própria cópia do jogo.");
 }
 
