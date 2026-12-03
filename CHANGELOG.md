@@ -6,7 +6,9 @@
   de mod ou de emulador). Cada opção do port vai para a tela de opções do jogo que trata do mesmo assunto, com a fonte,
   as cores, os sons e a navegação de controle do menu original. O que não couber em nenhuma tela fica numa entrada
   "Avançadas" dentro das opções do jogo. Sai o menu sobreposto e nenhuma entrada se chama "Deckport": o nome só aparece
-  nos créditos. O atalho View + Menu, que hoje abre o menu do port, fica livre. Antes de fazer, a proposta de onde cada
+  nos créditos. Chega-se às opções pelo caminho natural do jogo, a pausa e as telas de opções dele, como num jogo
+  nativo e sem atalho escondido: o View + Menu, que hoje abre o menu do port, e os botões traseiros não abrem mais
+  menu nenhum. Antes de fazer, a proposta de onde cada
   opção encaixa (principalmente conquistas, Sobre e os atalhos de desenvolvimento) passa pela sessão Ports Steam Deck.
 
 ## v0.2.0 (versão de teste)
